@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ml-bg: #fbfaf6;
+  --ml-surface: #ffffff;
+  --ml-ink: #1f2a5a;
+  --ml-muted: #707492;
+  --ml-border: #eae5da;
+  --ml-accent: #ff7a59;
+  --ml-accent-soft: #fff0ea;
+}
+
+.dark {
+  --ml-bg: #121629;
+  --ml-surface: #1a2040;
+  --ml-ink: #eef0fb;
+  --ml-muted: #a8aecb;
+  --ml-border: #2c3358;
+  --ml-accent: #ff8f70;
+  --ml-accent-soft: #3b2730;
+}
+
+@theme inline {
+  --color-ml-bg: var(--ml-bg);
+  --color-ml-surface: var(--ml-surface);
+  --color-ml-ink: var(--ml-ink);
+  --color-ml-muted: var(--ml-muted);
+  --color-ml-border: var(--ml-border);
+  --color-ml-accent: var(--ml-accent);
+  --color-ml-accent-soft: var(--ml-accent-soft);
+  --radius-ml-card: 24px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--ml-bg);
+    color: var(--ml-ink);
+  }
+
+  ::selection {
+    background-color: var(--ml-accent);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ml-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* A soft, warm stage for landing-page heroes. */
+  .ml-hero {
+    position: relative;
+    background:
+      radial-gradient(60rem 30rem at 88% -8%, rgba(255, 122, 89, 0.16), transparent 65%),
+      radial-gradient(48rem 26rem at 4% 8%, rgba(31, 42, 90, 0.09), transparent 60%),
+      var(--ml-bg);
+  }
+
+  /* LearnNest signature surface: rounded corners, gentle depth. */
+  .ml-card {
+    background-color: var(--ml-surface);
+    border: 1px solid var(--ml-border);
+    border-radius: 24px;
+    box-shadow: 0 18px 40px -26px rgba(31, 42, 90, 0.35);
+  }
+
+  .ml-accent {
+    color: var(--ml-accent);
+  }
+
+  .ml-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--ml-accent);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.75rem 1.25rem;
+    box-shadow: 0 12px 24px -12px rgba(255, 122, 89, 0.85);
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .ml-cta:hover {
+    background-color: #ef6a49;
+    transform: translateY(-1px);
+    box-shadow: 0 16px 28px -12px rgba(255, 122, 89, 0.9);
+  }
+}
