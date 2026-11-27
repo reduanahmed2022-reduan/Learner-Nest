@@ -43,4 +43,4 @@ export const BRAND = {
 export const SIGN_IN_PATH = "/sign-in";
 export const SIGN_UP_PATH = "/sign-up";
 export const UPDATE_PROFILE_PATH = "/dashboard/profile";
-export const BECOME_INSTRUCTOR_PATH = "/become-instructor";
+export const BECOME_INSTRUCTOR_PATH = "/sign-up?role=instructor";
