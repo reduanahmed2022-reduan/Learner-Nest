@@ -69,10 +69,27 @@ export default function CourseDetailsPage({
       <Navbar />
 
       <main>
-        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+        <section className="ml-page-hero">
+          <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+            <nav className="flex items-center gap-2 text-xs font-semibold text-white/60">
+              <Link href="/" className="hover:text-[var(--ml-accent)]">
+                Home
+              </Link>
+              <span>/</span>
+              <Link href="/courses" className="hover:text-[var(--ml-accent)]">
+                Courses
+              </Link>
+              <span>/</span>
+              <span className="text-white">Details</span>
+            </nav>
+            <h1 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Course details</h1>
+          </div>
+        </section>
+
+        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
           <Link
             href="/courses"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ml-muted)] transition hover:text-[#ff7a59]"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ml-muted)] transition hover:text-[var(--ml-accent)]"
           >
             <ArrowLeft className="size-4" /> Back to all courses
           </Link>
@@ -101,7 +118,7 @@ export default function CourseDetailsPage({
         {loadState === "error" && (
           <div className="mx-auto max-w-3xl px-5 pb-24 sm:px-8">
             <div className="ml-card flex flex-col items-center gap-4 px-6 py-20 text-center">
-              <span className="grid size-16 place-items-center rounded-3xl bg-[#fff0ea] text-[#ff7a59]">
+              <span className="grid size-16 place-items-center rounded-3xl bg-[var(--ml-accent-soft)] text-[var(--ml-accent)]">
                 <Info className="size-7" />
               </span>
               <h1 className="text-2xl font-black">We couldn&apos;t open this course</h1>
@@ -116,7 +133,7 @@ export default function CourseDetailsPage({
                 </button>
                 <Link
                   href="/courses"
-                  className="rounded-full border border-[var(--ml-border)] px-6 py-3 text-sm font-bold transition hover:border-[#ff7a59]"
+                  className="rounded-full border border-[var(--ml-border)] px-6 py-3 text-sm font-bold transition hover:border-[var(--ml-accent)]"
                 >
                   Browse courses
                 </Link>
@@ -128,7 +145,7 @@ export default function CourseDetailsPage({
         {loadState === "ready" && course && (
           <div className="mx-auto grid max-w-7xl gap-8 px-5 pb-20 sm:px-8 lg:grid-cols-[1.4fr_0.6fr]">
             <article className="ml-card overflow-hidden">
-              <div className="relative aspect-[16/9] bg-[#e9ecfb]">
+              <div className="relative aspect-[16/9] bg-[var(--ml-light)]">
                 {course.thumbnail ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -137,11 +154,11 @@ export default function CourseDetailsPage({
                     className="size-full object-cover"
                   />
                 ) : (
-                  <div className="flex size-full items-center justify-center bg-[linear-gradient(135deg,#e9ecfb,#fff0ea)] text-[#1f2a5a]">
+                  <div className="flex size-full items-center justify-center bg-[linear-gradient(135deg,#e9ecfb,var(--ml-accent-soft))] text-[var(--ml-ink)]">
                     <BookOpen className="size-20 opacity-40" />
                   </div>
                 )}
-                <span className="absolute left-5 top-5 rounded-full bg-white/95 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-[#1f2a5a] shadow-sm">
+                <span className="absolute left-5 top-5 rounded-full bg-white/95 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-[var(--ml-ink)] shadow-sm">
                   {course.category}
                 </span>
               </div>
@@ -149,12 +166,12 @@ export default function CourseDetailsPage({
               <div className="p-6 sm:p-9">
                 <div className="flex flex-wrap items-center gap-2">
                   {course.level && (
-                    <span className="rounded-full bg-[#e9ecfb] px-3 py-1.5 text-xs font-bold text-[#1f2a5a]">
+                    <span className="rounded-full bg-[var(--ml-light)] px-3 py-1.5 text-xs font-bold text-[var(--ml-ink)]">
                       {course.level}
                     </span>
                   )}
                   {modeLabel && (
-                    <span className="rounded-full bg-[#fff0ea] px-3 py-1.5 text-xs font-bold text-[#c4492b]">
+                    <span className="rounded-full bg-[var(--ml-accent-soft)] px-3 py-1.5 text-xs font-bold text-[var(--ml-accent-dark)]">
                       {modeLabel}
                     </span>
                   )}
@@ -170,7 +187,7 @@ export default function CourseDetailsPage({
                 </h1>
 
                 <div className="mt-6 flex items-center gap-3 border-y border-[var(--ml-border)] py-5">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-[#1f2a5a] text-sm font-black text-white">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-[var(--ml-navy)] text-sm font-black text-white">
                     {course.instructorName
                       ?.split(" ")
                       .slice(0, 2)
@@ -203,7 +220,7 @@ export default function CourseDetailsPage({
                       key={item.title}
                       className="rounded-2xl border border-[var(--ml-border)] p-4"
                     >
-                      <item.icon className="size-5 text-[#ff7a59]" />
+                      <item.icon className="size-5 text-[var(--ml-accent)]" />
                       <p className="mt-3 text-sm font-bold">{item.title}</p>
                       <p className="mt-1 text-xs leading-5 text-[var(--ml-muted)]">{item.text}</p>
                     </div>
@@ -217,7 +234,7 @@ export default function CourseDetailsPage({
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ml-muted)]">
                   Course price
                 </p>
-                <p className="mt-2 text-4xl font-black text-[#1f2a5a]">
+                <p className="mt-2 text-4xl font-black text-[var(--ml-ink)]">
                   {price > 0 ? `$${price.toFixed(2)}` : "Free"}
                 </p>
                 <p className="mt-2 text-xs text-[var(--ml-muted)]">
@@ -232,7 +249,7 @@ export default function CourseDetailsPage({
                   {course.instructorEmail && (
                     <a
                       href={`mailto:${course.instructorEmail}`}
-                      className="mt-1 inline-flex items-center gap-1.5 break-all text-xs text-[var(--ml-muted)] hover:text-[#ff7a59]"
+                      className="mt-1 inline-flex items-center gap-1.5 break-all text-xs text-[var(--ml-muted)] hover:text-[var(--ml-accent)]"
                     >
                       <Mail className="size-3.5 shrink-0" /> {course.instructorEmail}
                     </a>
@@ -246,7 +263,7 @@ export default function CourseDetailsPage({
                     <ApplyForm courseId={course._id} />
                   ) : (
                     <div className="rounded-2xl border border-dashed border-[var(--ml-border)] bg-[var(--ml-bg)] p-5 text-center">
-                      <Info className="mx-auto size-6 text-[#ff7a59]" />
+                      <Info className="mx-auto size-6 text-[var(--ml-accent)]" />
                       <p className="mt-3 text-sm font-bold">
                         {isAuthenticated
                           ? "Only student accounts can apply"

@@ -95,10 +95,10 @@ export default function SignUpPage({ searchParams }: { searchParams: SearchParam
   return (
     <main className="ml-hero flex min-h-screen flex-col">
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
-        <Logo href="/" />
+        <Logo href="/" tone="light" />
         <Link
           href="/"
-          className="text-xs font-bold text-[var(--ml-muted)] transition hover:text-[#ff7a59]"
+          className="text-xs font-bold text-white/80 transition hover:text-white"
         >
           Back to home
         </Link>
@@ -107,7 +107,7 @@ export default function SignUpPage({ searchParams }: { searchParams: SearchParam
       <div className="flex flex-1 items-center justify-center px-5 pb-16 sm:px-8">
         <div className="w-full max-w-xl">
           <div className="ml-card p-7 sm:p-9">
-            <span className="inline-flex rounded-full bg-[#fff0ea] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#c4492b]">
+            <span className="inline-flex rounded-full bg-[var(--ml-accent-soft)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[var(--ml-accent-dark)]">
               A fresh start
             </span>
             <h1 className="mt-5 text-3xl font-black">Create your LearnNest account</h1>
@@ -128,11 +128,11 @@ export default function SignUpPage({ searchParams }: { searchParams: SearchParam
                     aria-pressed={role === "student"}
                     className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
                       role === "student"
-                        ? "border-[#ff7a59] bg-[#fff0ea]"
-                        : "border-[var(--ml-border)] hover:border-[#ff7a59]"
+                        ? "border-[var(--ml-accent)] bg-[var(--ml-accent-soft)]"
+                        : "border-[var(--ml-border)] hover:border-[var(--ml-accent)]"
                     }`}
                   >
-                    <GraduationCap className={`size-5 shrink-0 ${role === "student" ? "text-[#ff7a59]" : "text-[var(--ml-muted)]"}`} />
+                    <GraduationCap className={`size-5 shrink-0 ${role === "student" ? "text-[var(--ml-accent)]" : "text-[var(--ml-muted)]"}`} />
                     <span>
                       <span className="block text-sm font-extrabold">Learn</span>
                       <span className="block text-xs text-[var(--ml-muted)]">I&apos;m a student</span>
@@ -144,11 +144,11 @@ export default function SignUpPage({ searchParams }: { searchParams: SearchParam
                     aria-pressed={role === "instructor"}
                     className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
                       role === "instructor"
-                        ? "border-[#ff7a59] bg-[#fff0ea]"
-                        : "border-[var(--ml-border)] hover:border-[#ff7a59]"
+                        ? "border-[var(--ml-accent)] bg-[var(--ml-accent-soft)]"
+                        : "border-[var(--ml-border)] hover:border-[var(--ml-accent)]"
                     }`}
                   >
-                    <UserRound className={`size-5 shrink-0 ${role === "instructor" ? "text-[#ff7a59]" : "text-[var(--ml-muted)]"}`} />
+                    <UserRound className={`size-5 shrink-0 ${role === "instructor" ? "text-[var(--ml-accent)]" : "text-[var(--ml-muted)]"}`} />
                     <span>
                       <span className="block text-sm font-extrabold">Teach</span>
                       <span className="block text-xs text-[var(--ml-muted)]">
@@ -163,8 +163,8 @@ export default function SignUpPage({ searchParams }: { searchParams: SearchParam
                 <label htmlFor="name" className="text-xs font-bold uppercase tracking-wide text-[var(--ml-muted)]">
                   Full name
                 </label>
-                <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] px-4 py-3 focus-within:border-[#ff7a59]">
-                  <UserRound className="size-4 shrink-0 text-[#ff7a59]" />
+                <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] px-4 py-3 focus-within:border-[var(--ml-accent)]">
+                  <UserRound className="size-4 shrink-0 text-[var(--ml-accent)]" />
                   <input
                     id="name"
                     name="name"
@@ -184,8 +184,8 @@ export default function SignUpPage({ searchParams }: { searchParams: SearchParam
                 <label htmlFor="email" className="text-xs font-bold uppercase tracking-wide text-[var(--ml-muted)]">
                   Email address
                 </label>
-                <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] px-4 py-3 focus-within:border-[#ff7a59]">
-                  <Mail className="size-4 shrink-0 text-[#ff7a59]" />
+                <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] px-4 py-3 focus-within:border-[var(--ml-accent)]">
+                  <Mail className="size-4 shrink-0 text-[var(--ml-accent)]" />
                   <input
                     id="email"
                     name="email"
@@ -205,8 +205,8 @@ export default function SignUpPage({ searchParams }: { searchParams: SearchParam
                   <label htmlFor="password" className="text-xs font-bold uppercase tracking-wide text-[var(--ml-muted)]">
                     Password
                   </label>
-                  <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] px-4 py-3 focus-within:border-[#ff7a59]">
-                    <LockKeyhole className="size-4 shrink-0 text-[#ff7a59]" />
+                  <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] px-4 py-3 focus-within:border-[var(--ml-accent)]">
+                    <LockKeyhole className="size-4 shrink-0 text-[var(--ml-accent)]" />
                     <input
                       id="password"
                       name="password"
@@ -226,8 +226,8 @@ export default function SignUpPage({ searchParams }: { searchParams: SearchParam
                   <label htmlFor="confirm-password" className="text-xs font-bold uppercase tracking-wide text-[var(--ml-muted)]">
                     Confirm password
                   </label>
-                  <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] px-4 py-3 focus-within:border-[#ff7a59]">
-                    <LockKeyhole className="size-4 shrink-0 text-[#ff7a59]" />
+                  <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] px-4 py-3 focus-within:border-[var(--ml-accent)]">
+                    <LockKeyhole className="size-4 shrink-0 text-[var(--ml-accent)]" />
                     <input
                       id="confirm-password"
                       name="confirm-password"
@@ -245,7 +245,7 @@ export default function SignUpPage({ searchParams }: { searchParams: SearchParam
                       type="button"
                       onClick={() => setShowPassword((visible) => !visible)}
                       aria-label={showPassword ? "Hide passwords" : "Show passwords"}
-                      className="text-[var(--ml-muted)] transition hover:text-[#ff7a59]"
+                      className="text-[var(--ml-muted)] transition hover:text-[var(--ml-accent)]"
                     >
                       {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                     </button>
@@ -265,7 +265,7 @@ export default function SignUpPage({ searchParams }: { searchParams: SearchParam
 
             <p className="mt-7 text-center text-sm text-[var(--ml-muted)]">
               Already have an account?{" "}
-              <Link href="/sign-in" className="font-bold text-[#ff7a59] hover:underline">
+              <Link href="/sign-in" className="font-bold text-[var(--ml-accent)] hover:underline">
                 Sign in instead
               </Link>
             </p>

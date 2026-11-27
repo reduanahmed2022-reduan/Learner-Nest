@@ -15,7 +15,7 @@ export default function PaymentCancelPage() {
 
       <main className="mx-auto flex min-h-[70vh] max-w-3xl items-center justify-center px-5 py-20 sm:px-8">
         <div className="ml-card w-full p-8 text-center sm:p-12">
-          <span className="mx-auto grid size-20 place-items-center rounded-3xl bg-[#fff0ea] text-[#ff7a59]">
+          <span className="mx-auto grid size-20 place-items-center rounded-3xl bg-[var(--ml-accent-soft)] text-[var(--ml-accent)]">
             <ShieldCheck className="size-10" />
           </span>
           <h1 className="mt-7 text-3xl font-black sm:text-4xl">No charge, no worries.</h1>
@@ -32,7 +32,7 @@ export default function PaymentCancelPage() {
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--ml-border)] px-6 py-3 text-sm font-bold transition hover:border-[#ff7a59]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--ml-border)] px-6 py-3 text-sm font-bold transition hover:border-[var(--ml-accent)]"
             >
               <Home className="size-4" /> Back to home
             </Link>

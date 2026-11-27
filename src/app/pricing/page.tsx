@@ -89,15 +89,15 @@ export default function PricingPage() {
       <Navbar />
 
       <main>
-        <section className="ml-hero border-b border-[var(--ml-border)]">
+        <section className="ml-page-hero">
           <div className="mx-auto max-w-7xl px-5 py-16 text-center sm:px-8 sm:py-20">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#ff7a59]/30 bg-[#fff0ea] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#c4492b]">
+            <span className="inline-flex items-center gap-2 border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-white">
               <Sparkles className="size-3.5" /> Simple, honest pricing
             </span>
-            <h1 className="mt-6 text-4xl font-black sm:text-5xl">
+            <h1 className="mt-6 text-4xl font-extrabold text-white sm:text-5xl">
               Pay for the push, not the basics.
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-[var(--ml-muted)]">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-white/70">
               LearnNest is free to start. Pro adds a little more room for learners and instructors
               who want to go further. Cancel whenever you like.
             </p>
@@ -115,7 +115,7 @@ export default function PricingPage() {
               <ul className="flex-1 space-y-4 text-sm">
                 {freeFeatures.map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
-                    <Check className="mt-0.5 size-4 shrink-0 text-[#ff7a59]" />
+                    <Check className="mt-0.5 size-4 shrink-0 text-[var(--ml-accent)]" />
                     <span className="text-[var(--ml-muted)]">{feature}</span>
                   </li>
                 ))}
@@ -124,20 +124,20 @@ export default function PricingPage() {
                 type="button"
                 disabled={!ready}
                 onClick={() => handleFree("student")}
-                className="mt-8 w-full rounded-full border border-[var(--ml-border)] px-6 py-3.5 text-sm font-bold transition hover:border-[#ff7a59] disabled:opacity-50"
+                className="mt-8 w-full rounded-full border border-[var(--ml-border)] px-6 py-3.5 text-sm font-bold transition hover:border-[var(--ml-accent)] disabled:opacity-50"
               >
                 Get started free <ArrowRight className="ml-1 inline size-4" />
               </button>
             </div>
 
             {/* Pro Student */}
-            <div className="ml-card relative flex h-full flex-col border-[#ff7a59] p-7 shadow-[0_28px_70px_-32px_rgba(255,122,89,0.8)]">
-              <span className="absolute -top-3 right-6 rounded-full bg-[#ff7a59] px-4 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+            <div className="ml-card relative flex h-full flex-col border-[var(--ml-accent)] p-7 shadow-[0_28px_70px_-32px_rgba(255,122,89,0.8)]">
+              <span className="absolute -top-3 right-6 rounded-full bg-[var(--ml-accent)] px-4 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
                 For students
               </span>
               <div className="flex items-center gap-2">
-                <p className="text-sm font-bold text-[#ff7a59]">Pro Student</p>
-                <BadgeCheck className="size-4 text-[#ff7a59]" />
+                <p className="text-sm font-bold text-[var(--ml-accent)]">Pro Student</p>
+                <BadgeCheck className="size-4 text-[var(--ml-accent)]" />
               </div>
               <p className="mt-4 text-5xl font-black">
                 ${PRO_PRICES.student}
@@ -150,7 +150,7 @@ export default function PricingPage() {
               <ul className="flex-1 space-y-4 text-sm">
                 {proStudentFeatures.map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
-                    <Check className="mt-0.5 size-4 shrink-0 text-[#ff7a59]" />
+                    <Check className="mt-0.5 size-4 shrink-0 text-[var(--ml-accent)]" />
                     <span className="text-[var(--ml-muted)]">{feature}</span>
                   </li>
                 ))}
@@ -169,7 +169,7 @@ export default function PricingPage() {
 
             {/* Pro Instructor */}
             <div className="ml-card flex h-full flex-col p-7">
-              <p className="text-sm font-bold text-[#1f2a5a]">Pro Instructor</p>
+              <p className="text-sm font-bold text-[var(--ml-ink)]">Pro Instructor</p>
               <p className="mt-4 text-5xl font-black">
                 ${PRO_PRICES.instructor}
                 <span className="text-base font-semibold text-[var(--ml-muted)]">/mo</span>
@@ -181,7 +181,7 @@ export default function PricingPage() {
               <ul className="flex-1 space-y-4 text-sm">
                 {proInstructorFeatures.map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
-                    <Check className="mt-0.5 size-4 shrink-0 text-[#ff7a59]" />
+                    <Check className="mt-0.5 size-4 shrink-0 text-[var(--ml-accent)]" />
                     <span className="text-[var(--ml-muted)]">{feature}</span>
                   </li>
                 ))}
@@ -190,7 +190,7 @@ export default function PricingPage() {
                 type="button"
                 disabled={!ready || loadingRole !== null}
                 onClick={() => handleCheckout("instructor")}
-                className="mt-8 w-full rounded-full bg-[#1f2a5a] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#17204a] disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-8 w-full rounded-full bg-[var(--ml-navy)] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[var(--ml-accent)] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loadingRole === "instructor"
                   ? "Opening checkout..."
@@ -230,7 +230,7 @@ export default function PricingPage() {
             </div>
             <p className="mt-10 text-center text-sm text-[var(--ml-muted)]">
               Still deciding?{" "}
-              <Link href="/courses" className="font-bold text-[#ff7a59] hover:underline">
+              <Link href="/courses" className="font-bold text-[var(--ml-accent)] hover:underline">
                 Browse the courses first
               </Link>
               .

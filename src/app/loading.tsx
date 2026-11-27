@@ -2,7 +2,7 @@ export default function Loading() {
   return (
     <main className="mx-auto max-w-7xl px-5 py-16 sm:px-8" aria-busy="true" aria-live="polite">
       <div className="flex flex-col items-center text-center">
-        <span className="size-11 animate-spin rounded-full border-4 border-[var(--ml-border)] border-t-[#ff7a59]" />
+        <span className="size-11 animate-spin rounded-full border-4 border-[var(--ml-border)] border-t-[var(--ml-accent)]" />
         <p className="mt-5 text-sm font-bold text-[var(--ml-muted)]">
           Getting your corner of LearnNest ready...
         </p>

@@ -122,36 +122,40 @@ export default function CoursesPage({ searchParams }: { searchParams: SearchPara
       <Navbar />
 
       <main>
-        <section className="border-b border-[var(--ml-border)] bg-[var(--ml-surface)]">
-          <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-            <nav className="flex items-center gap-2 text-xs font-semibold text-[var(--ml-muted)]">
-              <Link href="/" className="hover:text-[#ff7a59]">
+        <section className="ml-page-hero">
+          <div className="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8">
+            <nav className="flex items-center gap-2 text-xs font-semibold text-white/60">
+              <Link href="/" className="hover:text-[var(--ml-accent)]">
                 Home
               </Link>
               <ChevronRight className="size-3" />
-              <span className="text-[var(--ml-ink)]">Courses</span>
+              <span className="text-white">Courses</span>
             </nav>
             <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff7a59]">
-                  The course shelf
-                </p>
-                <h1 className="mt-3 text-4xl font-black sm:text-5xl">Find your next course</h1>
-                <p className="mt-3 max-w-xl text-sm leading-7 text-[var(--ml-muted)]">
+                <span className="ml-eyebrow text-white/80">The course shelf</span>
+                <h1 className="mt-3 text-4xl font-extrabold text-white sm:text-5xl">
+                  Find your next course
+                </h1>
+                <p className="mt-3 max-w-xl text-sm leading-7 text-white/70">
                   Search by subject, level, or how you like to learn. Every listing here is
                   approved and ready to go.
                 </p>
               </div>
-              <div className="text-sm text-[var(--ml-muted)]">
-                <span className="text-2xl font-black text-[#1f2a5a]">{total}</span>{" "}
+              <div className="text-sm text-white/70">
+                <span className="text-3xl font-extrabold text-white">{total}</span>{" "}
                 {total === 1 ? "course" : "courses"} found
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="ml-card mt-8 p-4">
+        <section className="bg-[var(--ml-light)] pb-16">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="ml-card -mt-10 p-4 sm:p-5">
               <form onSubmit={handleSearch} className="flex flex-col gap-3 sm:flex-row">
                 <div className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-[var(--ml-border)] px-4 py-3">
-                  <Search className="size-4 shrink-0 text-[#ff7a59]" />
+                  <Search className="size-4 shrink-0 text-[var(--ml-accent)]" />
                   <label htmlFor="course-search" className="sr-only">
                     Search courses
                   </label>
@@ -247,18 +251,15 @@ export default function CoursesPage({ searchParams }: { searchParams: SearchPara
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-[#ff7a59] hover:underline"
+                    className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-[var(--ml-accent)] hover:underline"
                   >
                     <X className="size-3" /> Clear all
                   </button>
                 </div>
               )}
             </div>
-          </div>
-        </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <div className="grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {loadState === "loading" &&
               Array.from({ length: 6 }).map((_, index) => (
                 <div key={index} className="ml-card h-full min-h-[340px] animate-pulse p-5">
@@ -288,7 +289,7 @@ export default function CoursesPage({ searchParams }: { searchParams: SearchPara
 
             {loadState === "ready" && courses.length === 0 && (
               <div className="ml-card col-span-full flex flex-col items-center gap-4 px-6 py-20 text-center">
-                <span className="grid size-16 place-items-center rounded-3xl bg-[#fff0ea] text-[#ff7a59]">
+                <span className="grid size-16 place-items-center rounded-3xl bg-[var(--ml-accent-soft)] text-[var(--ml-accent)]">
                   <Search className="size-7" />
                 </span>
                 <p className="text-lg font-bold">No courses matched those filters.</p>
@@ -311,62 +312,61 @@ export default function CoursesPage({ searchParams }: { searchParams: SearchPara
                   <CourseCard course={course} />
                 </div>
               ))}
-          </div>
+            </div>
 
-          {loadState === "ready" && totalPages > 1 && (
-            <nav
-              aria-label="Course pages"
-              className="mt-12 flex flex-wrap items-center justify-center gap-2"
-            >
-              <button
-                type="button"
-                disabled={page <= 1}
-                onClick={() =>
-                  pushParams((params) => {
-                    if (page - 1 <= 1) params.delete("page");
-                    else params.set("page", String(page - 1));
-                  })
-                }
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--ml-border)] px-4 py-2 text-sm font-bold transition hover:border-[#ff7a59] disabled:cursor-not-allowed disabled:opacity-40"
+            {loadState === "ready" && totalPages > 1 && (
+              <nav
+                aria-label="Course pages"
+                className="mt-12 flex flex-wrap items-center justify-center gap-2"
               >
-                <ChevronLeft className="size-4" /> Prev
-              </button>
-              {pageNumbers(page, totalPages).map((number, index, array) => (
-                <span key={number} className="flex items-center gap-2">
-                  {index > 0 && number - array[index - 1] > 1 && (
-                    <span className="px-1 text-sm text-[var(--ml-muted)]">...</span>
-                  )}
-                  <button
-                    type="button"
-                    aria-current={number === page ? "page" : undefined}
-                    onClick={() =>
-                      pushParams((params) => {
-                        if (number <= 1) params.delete("page");
-                        else params.set("page", String(number));
-                      })
-                    }
-                    className={`grid size-10 place-items-center rounded-full text-sm font-bold transition ${
-                      number === page
-                        ? "bg-[#1f2a5a] text-white"
-                        : "border border-[var(--ml-border)] hover:border-[#ff7a59]"
-                    }`}
-                  >
-                    {number}
-                  </button>
-                </span>
-              ))}
-              <button
-                type="button"
-                disabled={page >= totalPages}
-                onClick={() =>
-                  pushParams((params) => params.set("page", String(page + 1)))
-                }
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--ml-border)] px-4 py-2 text-sm font-bold transition hover:border-[#ff7a59] disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Next <ChevronRight className="size-4" />
-              </button>
-            </nav>
-          )}
+                <button
+                  type="button"
+                  disabled={page <= 1}
+                  onClick={() =>
+                    pushParams((params) => {
+                      if (page - 1 <= 1) params.delete("page");
+                      else params.set("page", String(page - 1));
+                    })
+                  }
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--ml-border)] bg-[var(--ml-surface)] px-4 py-2 text-sm font-bold transition hover:border-[var(--ml-accent)] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft className="size-4" /> Prev
+                </button>
+                {pageNumbers(page, totalPages).map((number, index, array) => (
+                  <span key={number} className="flex items-center gap-2">
+                    {index > 0 && number - array[index - 1] > 1 && (
+                      <span className="px-1 text-sm text-[var(--ml-muted)]">...</span>
+                    )}
+                    <button
+                      type="button"
+                      aria-current={number === page ? "page" : undefined}
+                      onClick={() =>
+                        pushParams((params) => {
+                          if (number <= 1) params.delete("page");
+                          else params.set("page", String(number));
+                        })
+                      }
+                      className={`grid size-10 place-items-center rounded-[4px] text-sm font-bold transition ${
+                        number === page
+                          ? "bg-[var(--ml-accent)] text-white"
+                          : "border border-[var(--ml-border)] bg-[var(--ml-surface)] hover:border-[var(--ml-accent)]"
+                      }`}
+                    >
+                      {number}
+                    </button>
+                  </span>
+                ))}
+                <button
+                  type="button"
+                  disabled={page >= totalPages}
+                  onClick={() => pushParams((params) => params.set("page", String(page + 1)))}
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--ml-border)] bg-[var(--ml-surface)] px-4 py-2 text-sm font-bold transition hover:border-[var(--ml-accent)] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Next <ChevronRight className="size-4" />
+                </button>
+              </nav>
+            )}
+          </div>
         </section>
       </main>
 
@@ -377,7 +377,7 @@ export default function CoursesPage({ searchParams }: { searchParams: SearchPara
 
 function FilterChip({ label }: { label: string }) {
   return (
-    <span className="rounded-full bg-[#fff0ea] px-3 py-1 text-xs font-bold text-[#c4492b]">
+    <span className="rounded-full bg-[var(--ml-accent-soft)] px-3 py-1 text-xs font-bold text-[var(--ml-accent-dark)]">
       {label}
     </span>
   );

@@ -68,10 +68,10 @@ export default function SignInPage({ searchParams }: { searchParams: SearchParam
   return (
     <main className="ml-hero flex min-h-screen flex-col">
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
-        <Logo href="/" />
+        <Logo href="/" tone="light" />
         <Link
           href="/"
-          className="text-xs font-bold text-[var(--ml-muted)] transition hover:text-[#ff7a59]"
+          className="text-xs font-bold text-white/80 transition hover:text-white"
         >
           Back to home
         </Link>
@@ -80,7 +80,7 @@ export default function SignInPage({ searchParams }: { searchParams: SearchParam
       <div className="flex flex-1 items-center justify-center px-5 pb-16 sm:px-8">
         <div className="w-full max-w-md">
           <div className="ml-card p-7 sm:p-9">
-            <span className="inline-flex rounded-full bg-[#fff0ea] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#c4492b]">
+            <span className="inline-flex rounded-full bg-[var(--ml-accent-soft)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[var(--ml-accent-dark)]">
               Welcome back
             </span>
             <h1 className="mt-5 text-3xl font-black">Sign in to LearnNest</h1>
@@ -93,8 +93,8 @@ export default function SignInPage({ searchParams }: { searchParams: SearchParam
                 <label htmlFor="email" className="text-xs font-bold uppercase tracking-wide text-[var(--ml-muted)]">
                   Email address
                 </label>
-                <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] bg-[var(--ml-surface)] px-4 py-3 focus-within:border-[#ff7a59]">
-                  <Mail className="size-4 shrink-0 text-[#ff7a59]" />
+                <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] bg-[var(--ml-surface)] px-4 py-3 focus-within:border-[var(--ml-accent)]">
+                  <Mail className="size-4 shrink-0 text-[var(--ml-accent)]" />
                   <input
                     id="email"
                     name="email"
@@ -113,8 +113,8 @@ export default function SignInPage({ searchParams }: { searchParams: SearchParam
                 <label htmlFor="password" className="text-xs font-bold uppercase tracking-wide text-[var(--ml-muted)]">
                   Password
                 </label>
-                <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] bg-[var(--ml-surface)] px-4 py-3 focus-within:border-[#ff7a59]">
-                  <LockKeyhole className="size-4 shrink-0 text-[#ff7a59]" />
+                <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--ml-border)] bg-[var(--ml-surface)] px-4 py-3 focus-within:border-[var(--ml-accent)]">
+                  <LockKeyhole className="size-4 shrink-0 text-[var(--ml-accent)]" />
                   <input
                     id="password"
                     name="password"
@@ -132,7 +132,7 @@ export default function SignInPage({ searchParams }: { searchParams: SearchParam
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="text-[var(--ml-muted)] transition hover:text-[#ff7a59]"
+                    className="text-[var(--ml-muted)] transition hover:text-[var(--ml-accent)]"
                   >
                     {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   </button>
@@ -144,7 +144,7 @@ export default function SignInPage({ searchParams }: { searchParams: SearchParam
                   type="checkbox"
                   checked={remember}
                   onChange={(event) => setRemember(event.target.checked)}
-                  className="size-4 accent-[#ff7a59]"
+                  className="size-4 accent-[var(--ml-accent)]"
                 />
                 Keep me signed in on this device
               </label>
@@ -161,7 +161,7 @@ export default function SignInPage({ searchParams }: { searchParams: SearchParam
 
             <p className="mt-7 text-center text-sm text-[var(--ml-muted)]">
               New to LearnNest?{" "}
-              <Link href="/sign-up" className="font-bold text-[#ff7a59] hover:underline">
+              <Link href="/sign-up" className="font-bold text-[var(--ml-accent)] hover:underline">
                 Create an account
               </Link>
             </p>

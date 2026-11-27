@@ -6,24 +6,36 @@ type LogoProps = {
   className?: string;
   href?: string;
   compact?: boolean;
+  /** Use the light variant on dark backgrounds such as the navy navbar. */
+  tone?: "default" | "light";
 };
 
-export function Logo({ className = "", href = "/", compact = false }: LogoProps) {
+export function Logo({ className = "", href = "/", compact = false, tone = "default" }: LogoProps) {
+  const isLight = tone === "light";
+
   return (
     <Link
       href={href}
       className={`group inline-flex items-center gap-2.5 ${className}`}
       aria-label={`${BRAND.name} home`}
     >
-      <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-[#1f2a5a] text-white shadow-[0_8px_20px_-8px_rgba(31,42,90,0.6)] transition-transform group-hover:-rotate-3">
-        <BookOpenCheck className="size-5 text-[#ffb59f]" strokeWidth={2.2} />
+      <span className="grid size-10 shrink-0 place-items-center rounded-[4px] bg-[var(--ml-accent)] text-white shadow-[0_10px_22px_-12px_rgba(253,95,0,0.9)] transition-transform group-hover:-rotate-3">
+        <BookOpenCheck className="size-5" strokeWidth={2.2} />
       </span>
       <span className="flex flex-col leading-none">
-        <span className="text-[1.35rem] font-extrabold tracking-tight text-[#1f2a5a] dark:text-[#eef0fb]">
-          Learn<span className="text-[#ff7a59]">Nest</span>
+        <span
+          className={`text-[1.3rem] font-extrabold tracking-tight ${
+            isLight ? "text-white" : "text-[var(--ml-ink)]"
+          }`}
+        >
+          Learn<span className="text-[var(--ml-accent)]">Nest</span>
         </span>
         {!compact && (
-          <span className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[#8a8aa3] dark:text-[#a6acc9]">
+          <span
+            className={`mt-1 text-[0.58rem] font-semibold uppercase tracking-[0.24em] ${
+              isLight ? "text-white/55" : "text-[var(--ml-muted)]"
+            }`}
+          >
             learn together
           </span>
         )}

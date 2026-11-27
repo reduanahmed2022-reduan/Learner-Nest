@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
+import { Poppins } from "next/font/google";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "../components/shared/ThemeProvider";
 import { SITE } from "../lib/site";
 import "./globals.css";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -19,11 +27,11 @@ const themeInitScript = `
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={poppins.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-[var(--ml-bg)] font-sans text-[var(--ml-ink)] antialiased">
+      <body className="min-h-screen bg-[var(--ml-bg)] font-sans text-[var(--ml-muted)] antialiased">
         <ThemeProvider>
           {children}
           <Toaster position="top-center" richColors closeButton />
