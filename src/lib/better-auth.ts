@@ -25,7 +25,7 @@ export function getGoogleAuthStatus(): Promise<boolean> {
   if (!googleStatusPromise) {
     googleStatusPromise = (async () => {
       try {
-        const response = await fetch(`${API_URL}/auth/google-status`, {
+        const response = await fetch(`${API_URL}/auth/google/status`, {
           cache: "no-store",
         });
         if (!response.ok) return false;

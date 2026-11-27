@@ -1,7 +1,11 @@
 import { clearSession, getToken, normalizeUser, updateStoredUser } from "./auth";
 import type { AuthUser } from "./types";
 
-const configuredUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api";
+const DEFAULT_API_URL =
+  process.env.NODE_ENV === "production"
+    ? "https://learner-nest-server.vercel.app/api"
+    : "http://localhost:5000/api";
+const configuredUrl = process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_API_URL;
 export const API_URL = configuredUrl.replace(/\/+$/, "");
 
 export class ApiError extends Error {
